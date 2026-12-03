@@ -34,18 +34,18 @@ Room size 4 to 8 players, humans fill seats, bots fill the rest. Virtual coins o
 - Given two lowest takes tie, When R3 resolves, Then each gets floor(150/2) bonus.
 - Given a duplicate record id, When posted twice, Then the ledger stores it once.
 
-## UI 수용기준 (UI acceptance — Toss principles, 375/390px mobile first, notes/원칙-디자인 체크리스트 10)
-주 화면: mobile
-- 1 모바일 퍼스트: 390px 가로 스크롤 0, 1280 정상, viewport 메타, 확대 차단 없음.
-- 2 한 화면 한 질문: 라운드 화면은 선택 1개(신뢰/배신 두 버튼 또는 슬라이더+잠금), 로비는 주 행동 「Play now (with bots)」 1개.
-- 3 타이포: 본문 17px, 보조 15px, 제목 ≥28px 굵게, 3단 이하, 줄간격 1.5.
-- 4 여백: 4배수, 좌우 20px, 카드 라운드 ≥16px.
-- 5 하단 CTA: 주 버튼 전폭 ≥52px, 터치 목표 ≥44px.
-- 6 숫자 먼저: 결과 카드 첫 요소는 내 코인 총합 큰 숫자, 크리에이터 화면은 판 수·배신 % 큰 숫자.
-- 7 근거는 접힘: 라운드 규칙 상세·통계 한계는 접힘 또는 한 줄.
-- 8 마이크로카피: 영어 평문·능동, 오류는 원인+해결 1줄.
-- 9 색·대비: 흰/회 배경 + 브랜드 #1B64DA 1 + 상태색, 글자 ≥4.5:1, 포커스 표시, 다크 대응.
-- 10 성능: 외부 폰트·CDN 0(PeerJS는 로컬 vendor), 로딩·오류 상태 표시.
+## UI acceptance (mobile first, 375/390px)
+Main screen: mobile
+- 1 Mobile first: no horizontal scroll at 390px, normal at 1280, viewport meta, zoom not blocked.
+- 2 One screen, one question: a round screen has one choice (two Trust/Betray buttons, or slider + lock); the lobby has one primary action "Play now (with bots)".
+- 3 Type: body 17px, secondary 15px, title >= 28px bold, at most 3 levels, line height 1.5.
+- 4 Spacing: multiples of 4, 20px side margins, card radius >= 16px.
+- 5 Bottom CTA: full-width primary button >= 52px, touch targets >= 44px.
+- 6 Numbers first: the result card starts with my coin total as a big number; the creator view starts with games played and betray %.
+- 7 Details folded: detailed round rules and stat limits are folded or one line.
+- 8 Microcopy: plain active English; errors give cause + fix in one line.
+- 9 Color and contrast: white/grey background + one brand color #1B64DA + status colors, text >= 4.5:1, visible focus, dark mode.
+- 10 Performance: no external fonts or CDN (PeerJS is vendored locally), loading and error states shown.
 - One screen, one action; two big buttons for Trust/Betray (>= 56px tall); slider + big number for greed/sneak; countdown visible; one-line plain English status.
 - Body >= 16px, title >= 28px, two text sizes, 2-3 colors, side margin >= 16px, touch targets >= 44px, no horizontal scroll at 375px.
 - Flow: landing -> "Play now (with bots)" -> round 1 -> result -> next ... -> result card -> "See what all fans chose" -> /creator.

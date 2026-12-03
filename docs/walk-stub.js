@@ -1,4 +1,4 @@
-// UX 조작 점검 전용 대역: 로컬 정적 서버엔 /api가 없어 장부 응답을 흉내 낸다(배포본은 실제 /api/ledger).
+// Stub for local UX walkthroughs only: a static local server has no /api, so this fakes the ledger response (production uses the real /api/ledger).
 (() => {
   const real = window.fetch.bind(window);
   window.fetch = (url, opts) => {
