@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creator view - Greed Game fan ledger</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1B64DA"/><path d="M16 6v20" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3"/></svg>Greed Game</a>
+    <nav><a href="/">Play</a><a href="/pricing.html">Pricing</a></nav>
+  </header>
+  <main>
+    <div class="stat"><h1 id="h1">What your fans chose</h1><p class="sub" id="sub">Real picks from finished games, turned into lines for your next short.</p></div>
+    <section class="card stat" id="fan-card" aria-labelledby="you-title" hidden>
+      <span class="small" id="you-title">Your round 1 pick</span>
+      <p class="topic" id="you-line">You played round 1.</p>
+      <a class="linkbtn left" id="back-result" href="/?result=1">Back to my result</a>
+    </section>
+    <section class="card stat" aria-labelledby="topic-title">
+      <span class="small" id="topic-title">Ideas for the next short</span>
+      <div class="topics" id="lines" aria-live="polite"><span class="sk"></span><span class="sk"></span></div>
+    </section>
+    <section class="card stat" aria-labelledby="r1-title">
+      <span class="small" id="r1-title">Round 1 picks by fans</span>
+      <div class="split" id="split" role="img" aria-label="Trust versus betray"><span class="sk"></span></div>
+      <span class="small" id="split-note"></span>
+    </section>
+    <section class="card stat" aria-labelledby="r2-title">
+      <span class="small" id="r2-title">Round 2 asks by fans (coins, 0 to 100)</span>
+      <div class="bars" id="hist" role="img" aria-label="Histogram of round 2 asks"></div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+      <span class="small" id="ask-note"></span>
+    </section>
+    <p class="small"><span id="total-games">-</span> games in the ledger. Bots are never counted. <span id="updated"></span></p>
+  </main>
+  <div class="cta"><a class="btn primary" href="/">Play a game</a></div>
+  <footer>Ledger stores only game numbers: no names, no accounts. Only the newest 2,000 games are counted.</footer>
+</div>
+<script type="module" src="/js/creator.js"></script>
+</body>
+</html>
