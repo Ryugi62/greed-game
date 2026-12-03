@@ -44,7 +44,7 @@ export function landing(ctx) {
       h('p', { class: 'sub' }, 'A 3-round coin game from the prize shorts you watch. Each round takes 20 seconds.'),
       h('div', { class: 'card list', id: 'round-preview', 'aria-label': 'The 3 rounds' },
         PREVIEW.map(([icon, name, line], i) => h('div', { class: 'li preview' }, ICON(icon), h('span', { class: 'pv' }, h('b', {}, `${i + 1}. ${name}`), h('span', { class: 'small' }, line))))),
-      h('p', { class: 'small', id: 'ledger-line' }, 'Every finished game adds fans’ picks to a public ledger. ', h('a', { href: '/creator.html' }, 'See what fans chose'), '.'),
+      h('p', { class: 'small', id: 'ledger-line' }, 'Every finished game adds fans’ picks to a public ledger. ', h('a', { href: '/creator.html' }, 'See what all fans chose'), '.'),
     ),
     h('div', { class: 'cta' },
       h('button', { class: 'btn primary', id: 'btn-play-now', onclick: ctx.playSolo }, 'Play 3 rounds with bots'),
@@ -65,7 +65,7 @@ export function friends(ctx, code = '') {
         h('p', { class: 'err', id: 'join-err', role: 'alert' })),
     ),
     h('div', { class: 'cta', id: 'friends-cta' },
-      h('button', { class: 'btn ghost', id: 'btn-join', onclick: ctx.joinRoom, disabled: true }, 'Join with this code'),
+      h('button', { class: 'btn ghost', id: 'btn-join', onclick: ctx.joinRoom, disabled: true, hidden: true }, 'Join with this code'),
       h('button', { class: 'btn primary', id: 'btn-create', onclick: ctx.createRoom }, 'Create a new room'),
     ),
   );
@@ -76,7 +76,7 @@ export function syncJoin() {
   const join = document.getElementById('btn-join'), create = document.getElementById('btn-create'), box = document.getElementById('friends-cta');
   if (!join || !create) return;
   const ready = code.length === 4;
-  join.disabled = !ready;
+  join.disabled = !ready; join.hidden = !ready;
   join.className = 'btn ' + (ready ? 'primary' : 'ghost'); create.className = 'btn ' + (ready ? 'ghost' : 'primary');
 }
 
@@ -116,7 +116,7 @@ export function round(v, ctx) {
     const pay = h('div', { class: 'card list', id: 'payoff', 'aria-label': 'Payouts' },
       h('div', { class: 'li' }, h('span', {}, 'Everyone trusts'), h('b', {}, '+100 each')),
       h('div', { class: 'li' }, h('span', {}, 'You betray, others trust'), h('b', {}, '+200 to you')),
-      h('div', { class: 'li' }, h('span', {}, '2+ betray, others trust'), h('b', {}, 'Betrayers split 200')),
+      h('div', { class: 'li' }, h('span', {}, '2+ betray, others trust'), h('b', {}, 'Split 200')),
       h('div', { class: 'li' }, h('span', {}, 'You trust, someone betrays'), h('b', {}, '0 to you')));
     return h('div', { class: 'screen' }, h('main', {}, head, pay),
       h('div', { class: 'cta' }, h('div', { class: 'two' },
@@ -210,9 +210,9 @@ export function final(v, ctx) {
         h('p', { class: 'small', id: 'ledger-note', style: 'color:#C9D2DC;margin-top:12px' }, ctx.isHost ? 'Your picks were added to the fan ledger.' : 'The host adds this game to the fan ledger.')),
       h('div', { class: 'card list' }, order.map((p, i) => h('div', { class: 'li' + (p.id === ctx.you ? ' you' : '') }, h('span', {}, `${i + 1}. ${p.name}`, p.bot ? h('span', { class: 'tag bot' }, 'bot') : ''), h('span', {}, `${v.scores[p.id] || 0} coins`)))),
     ),
-    h('div', { class: 'cta flow' },
-      h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html', onclick: () => history.replaceState({ s: 'landing' }, '', '/?result=1') }, 'Compare my picks with all fans'),
-      h('button', { class: 'btn ghost', id: 'btn-again', onclick: ctx.playAgain }, 'Play again'),
+    h('div', { class: 'cta compact' },
+      h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html', onclick: () => history.replaceState({ s: 'landing' }, '', '/?result=1') }, 'Compare round 1 with all fans'),
+      h('button', { class: 'linkbtn', id: 'btn-again', onclick: ctx.playAgain }, 'Play again'),
     ),
   );
 }
@@ -220,7 +220,7 @@ export function final(v, ctx) {
 export function leaveDialog() {
   return h('dialog', { class: 'dlg', id: 'leave-dlg', 'aria-labelledby': 'leave-title' },
     h('h2', { id: 'leave-title' }, 'Leave this game?'),
-    h('p', { class: 'rule', id: 'leave-text', style: 'margin-top:8px' }, 'Your coins from this game won’t count.'),
+    h('p', { class: 'rule', id: 'leave-text', style: 'margin-top:8px' }, 'Your coins from this game won’t count. The round timer keeps running while you decide.'),
     h('div', { class: 'row' },
       h('button', { class: 'btn ghost', id: 'btn-stay', value: 'stay' }, 'Stay'),
       h('button', { class: 'btn dark', id: 'btn-leave-ok', value: 'leave' }, 'Leave')));

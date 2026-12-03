@@ -9,6 +9,6 @@
 | Round 1 Trust | 1 | 신뢰/배신 고르기 | — | 유지 |
 | Round 2 Greed · Round 3 Sneak | 1 | 숫자 고르고 잠그기 | — | 유지 |
 | Round result | 1 | 결과 보고 다음 | — | 유지 |
-| Final card | 2 | 결과 공유 · 전체 팬 통계 보기(다시 하기는 보조) | A: Final(공유 카드+Compare my picks with all fans 주 버튼 — 순위 리스트 아래에 흘러가는 버튼) → Creator view | 유지+사유: 공유는 카드 안 보조 버튼, 주 행동 1개 |
+| Final card | 2 | 결과 공유 · 전체 팬 통계 보기(다시 하기는 보조) | A: Final(공유 카드+Compare round 1 with all fans 하단 고정 주 버튼 1개 + Play again 텍스트 링크(불투명 바탕·윗선으로 순위와 분리)) → Creator view | 유지+사유: 공유는 카드 안 보조 버튼, 주 행동 1개 |
 | Creator (/creator) | 1 | 팬 선택 장부 읽기 → 쇼츠 소재 문장 | — | 유지 |
 | Pricing (/pricing) | 1 | 수익 경로 2개 읽기(결제 없음) | — | 유지 |

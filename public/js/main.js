@@ -115,7 +115,7 @@ async function fillLedgerLine() {
     const r = await fetch('/api/ledger', { cache: 'no-store' }); if (!r.ok) return;
     const { stats: s } = await r.json(); const el = document.getElementById('ledger-line');
     if (!el || !s.games) return;
-    el.replaceChildren(`So far ${s.r1.betrayPct}% of ${s.r1.fans.toLocaleString('en-US')} fans betrayed in round 1. `, Object.assign(document.createElement('a'), { href: '/creator.html', textContent: 'See what fans chose' }), '.');
+    el.replaceChildren(`So far ${s.r1.betrayPct}% of ${s.r1.fans.toLocaleString('en-US')} fans betrayed in round 1. `, Object.assign(document.createElement('a'), { href: '/creator.html', textContent: 'See what all fans chose' }), '.');
   } catch { /* offline: keep the plain line */ }
 }
 window.__greed = { get view() { return last; } };
