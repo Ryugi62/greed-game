@@ -11,5 +11,6 @@
   "dependencies": {
     "@vercel/blob": "^2.0.0",
     "peerjs": "^1.5.4"
-  }
+  },
+  "license": "MIT"
 }

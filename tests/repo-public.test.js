@@ -42,3 +42,12 @@ test('tracked text files carry no private working notes (Hangul, vault paths, wi
   }
   assert.deepEqual(bad, []);
 });
+
+// Rules item 07: a public repo must carry an open-source license.
+test('public repo carries an open-source license (LICENSE file + package.json field)', () => {
+  assert.ok(existsSync('LICENSE'), 'LICENSE missing');
+  assert.match(readFileSync('LICENSE', 'utf8'), /MIT License/);
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  assert.equal(pkg.license, 'MIT');
+  assert.match(readFileSync('README.md', 'utf8'), /## License[\s\S]*MIT/);
+});

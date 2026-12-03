@@ -68,3 +68,6 @@ npx vercel dev  # or any static server for public/ (the ledger API needs Vercel 
 - Ledger records come from the host browser; they are shape- and range-checked, but a modified client can post fake records.
 - Not deployed on Render (no Render account), so the Render DevOps bonus is not claimed.
 - Own art only; no third-party trademarks or game assets.
+
+## License
+MIT - see `LICENSE`. Own art only; PeerJS (MIT) is loaded as a library.
