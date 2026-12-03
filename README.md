@@ -56,7 +56,7 @@ Market context: the 2026 creator-economy report says 62% of creators have under 
 |---|---|---|
 | Live and up | `/`, `/creator`, `/pricing`, `/api/health`, `/api/ledger` answer 200 (2026-12-03) | Open the links above |
 | Realtime 2-human room works | Two separate browsers on the live URL: room 1.5s, join 1.3s, 3 rounds 14.3s, 0 console errors, ledger +1, passed 2 runs in a row | `scripts/e2e_duo.py https://greed-game-iota.vercel.app` · screenshots in `docs/evidence/` |
-| Rules are correct | 73/73 tests pass: `npm test` (round rules, bots, stats, topic lines, game flow, ledger validation, repo hygiene) | `npm test` |
+| Rules are correct | 79/79 tests pass: `npm test` (round rules, bots, stats, topic lines, game flow, ledger validation, repo hygiene) | `npm test` |
 | Survives a spike | 2,100 requests to the live site, 50 in flight, 0 errors; p95 166 ms `/api/ledger` (CDN cache, was 1,460 ms), 320 ms `/`, 927 ms `/api/health` (2026-12-04); 11th write per minute per IP gets 429 | `node scripts/load.mjs` · `docs/evidence/load-test.md` |
 | Fit to channel | 31/48 prize shorts, median 1.7M vs 755K views | Counted from the channel's public shorts list, 2026-11-25 |
 

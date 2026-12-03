@@ -22,3 +22,16 @@ test('copy notice is opaque and failure copy is positive', () => {
   assert.doesNotMatch(js, /Copying is blocked/);
   assert.match(js, /builder test games left out/);
 });
+
+test('fan view does not mark the Creator menu as the current page', () => {
+  assert.match(js, /removeAttribute\('aria-current'\)/);
+});
+
+test('a ledger error shows once, in the script card, with one Try again button', () => {
+  assert.match(html, /<button class="btn ghost" id="btn-retry" hidden>Try again<\/button>/);
+  assert.doesNotMatch(js, /className: 'err'/);
+});
+
+test('topic lines skip the numbers the script already says', () => {
+  assert.match(js, /script \? lines\.slice\(2\) : lines/);
+});
