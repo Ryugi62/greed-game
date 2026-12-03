@@ -24,8 +24,9 @@ The product is not the game. It is the **fan-choice ledger**: every finished gam
 | Fourthwall | https://fourthwall.com | Creator shop and memberships | Monetizes the format fans already watch, not merch |
 | Patreon | https://www.patreon.com | Recurring fan support | One-off $2.99 private room pack plus a $100 brand-sponsored round; fans get a game, not a perk list |
 | Kahoot! | https://kahoot.com | Live quiz rooms for groups | Social-dilemma rounds with real choices; results are a content source for the creator |
+| YouTube Playables Builder | https://www.youtube.com/playablesbuilder/ | Closed beta (Dec 2025): a creator types, uploads an image or a video, and gets a bite-sized game to share on YouTube | Ready on day one with the creator's measured formats instead of a prompt; the builder page (read 2026-12-04) mentions no record of fan choices handed back to the creator (our ledger and /creator script card run today) and no paid item (our $2.99 room pack is priced, not yet sold) |
 
-Also in the space, not compared row by row because we did not check their pages for this entry: Discord Activities, YouTube Playables, Twitch Extensions.
+Also in the space, not compared row by row because we did not check their pages for this entry: Discord Activities, Twitch Extensions.
 
 **Entry barrier (honest):** the code is MIT and can be copied. What a copy does not get is (1) the creator's endorsement - the rounds are his own prize formats, so only his channel can say "play my game", and (2) the ledger - every real fan game adds a row, and the next short is written from those rows, so a later copy starts with an empty ledger and no audience.
 

@@ -21,6 +21,15 @@ test('README compares at least 3 existing products with links', () => {
   assert.ok(rows.length >= 3, `only ${rows.length} compared products`);
 });
 
+test('README compares the closest platform tool (YouTube Playables Builder) row by row', () => {
+  const md = readFileSync('README.md', 'utf8');
+  const sec = md.split('## Compared with')[1].split('\n## ')[0];
+  const row = sec.split('\n').find((l) => /^\| YouTube Playables Builder \|/.test(l));
+  assert.ok(row, 'no Playables Builder row');
+  assert.ok(row.includes('https://www.youtube.com/playablesbuilder/'), 'Playables Builder row has no source link');
+  assert.doesNotMatch(sec, /YouTube Playables,/, 'Playables still listed as "not checked"');
+});
+
 test('README discloses that current ledger games are test games and states limits', () => {
   const md = readFileSync('README.md', 'utf8');
   assert.match(md, /test games/i);
