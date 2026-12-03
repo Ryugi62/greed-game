@@ -28,6 +28,9 @@ test('README discloses that current ledger games are test games and states limit
   assert.match(md, /not measured/i);
 });
 
+// Built from fragments so this file does not match its own pattern.
+const PRIVATE = new RegExp(['[\\uAC00-\\uD7A3]', '\\[\\[[^\\]\'"]+\\]\\]', 'jar' + 'vis', 'proj' + 'ects/'].join('|'), 'i');
+
 test('tracked text files carry no private working notes (Hangul, vault paths, wiki links)', () => {
   const files = execSync('git ls-files', { encoding: 'utf8' }).split('\n')
     .filter((f) => f && !/\.(png|jpg|lock)$/.test(f) && f !== 'package-lock.json');
@@ -35,7 +38,7 @@ test('tracked text files carry no private working notes (Hangul, vault paths, wi
   for (const f of [...files, 'README.md']) {
     if (!existsSync(f)) continue;
     const s = readFileSync(f, 'utf8');
-    if (/[\uAC00-\uD7A3]|\[\[[^\]'"]+\]\]|jarvis|projects\//i.test(s)) bad.push(f);
+    if (PRIVATE.test(s)) bad.push(f);
   }
   assert.deepEqual(bad, []);
 });
