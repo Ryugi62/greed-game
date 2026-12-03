@@ -104,7 +104,7 @@ else if (wantResult && saved && saved.v) { ctx = { ...actions, you: saved.you, i
 else actions.home();
 if (qs.has('left')) document.querySelector('main')?.prepend(ui.h('p', { class: 'notice', id: 'left-notice', role: 'status' }, 'The host left, so that game ended. Start a new one below.'));
 window.addEventListener('popstate', () => {
-  if (mode === 'game') { history.pushState({ s: 'game' }, ''); askLeave(); }
+  if (mode === 'game') { history.pushState({ s: 'game' }, ''); if (dlg.open) dlg.close('stay'); else askLeave(); }
   else if (mode === 'friends') actions.home();
   else if (mode === 'final') actions.home();
 });

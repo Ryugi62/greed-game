@@ -1,3 +1,4 @@
+import { topicParts } from './topic.js';
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n).toLocaleString('en-US');
 let mine = null;
@@ -9,25 +10,23 @@ function bar(trust, betray, you) {
   const seg = (cls, n, label) => { const i = document.createElement('i'); i.className = 'seg ' + cls; i.style.flex = String(n || 0.0001); i.textContent = n ? label : ''; return i; };
   return [seg('trust', trust, (you === 'trust' ? 'You · ' : '') + `Trust ${tp}%`), seg('betray', betray, (you === 'betray' ? 'You · ' : '') + `Betray ${100 - tp}%`)];
 }
-// Numbers carry the line, so only they are bold.
 function topic(text) {
   const p = document.createElement('p'); p.className = 'topic';
-  text.split(/(\d[\d,.]*%?)/).forEach((part, i) => p.append(i % 2 ? Object.assign(document.createElement('b'), { textContent: part }) : part));
+  topicParts(text).forEach((part) => p.append(part.bold ? Object.assign(document.createElement('b'), { textContent: part.text }) : part.text));
   return p;
 }
 function failed() {
   $('lines').replaceChildren(Object.assign(document.createElement('p'), { className: 'err', textContent: 'Could not reach the ledger. Check your connection, then try again.' }), Object.assign(document.createElement('button'), { className: 'btn ghost', id: 'btn-retry', textContent: 'Try again', onclick: load }));
-  $('split').replaceChildren(); $('split-note').textContent = '-';
-  $('hist').replaceChildren(); $('ask-note').textContent = '-';
+  $('r1-card').hidden = true; $('r2-card').hidden = true;
   if (mine) $('you-line').textContent = mine === 'betray' ? 'You betrayed in round 1.' : 'You trusted in round 1.';
-  $('total-games').textContent = '-';
+  $('total-line').hidden = true;
 }
 async function load() {
   try {
     const r = await fetch('/api/ledger', { cache: 'no-store' });
     if (!r.ok) throw new Error(String(r.status));
     const { stats: s, lines, at } = await r.json();
-    $('total-games').textContent = fmt(s.games);
+    $('total-games').textContent = fmt(s.games); $('total-line').hidden = false; $('r2-card').hidden = false; $('r1-card').hidden = Boolean(mine && s.games);
     if (mine) $('you-line').textContent = !s.games ? 'You are the first pick in the ledger.' : mine === 'betray' ? `You betrayed in round 1, like ${s.r1.betrayPct}% of fans.` : `You trusted in round 1, like ${100 - s.r1.betrayPct}% of fans.`;
     $('split').replaceChildren(...bar(s.r1.trust, s.r1.betray));
     if (mine && s.games) $('you-split').replaceChildren(...bar(s.r1.trust, s.r1.betray, mine));

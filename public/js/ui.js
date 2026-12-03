@@ -32,6 +32,7 @@ function svgEl(size, cls, inner) {
 const ICON = (k) => svgEl(40, 'icon', {
   trust: '<circle cx="20" cy="20" r="20" fill="#E8F1FF"/><circle cx="15" cy="17" r="4" fill="#1B64DA"/><circle cx="25" cy="17" r="4" fill="#1B64DA"/><path d="M9 29c1-4 4-6 6-6s5 2 5 6M20 29c1-4 3-6 5-6s5 2 6 6" stroke="#1B64DA" stroke-width="3" fill="none" stroke-linecap="round"/>',
   greed: '<circle cx="20" cy="20" r="20" fill="#FFF4DB"/><ellipse cx="20" cy="27" rx="9" ry="3.5" fill="#E8A317"/><ellipse cx="20" cy="22" rx="9" ry="3.5" fill="#FFC342"/><ellipse cx="20" cy="17" rx="9" ry="3.5" fill="#E8A317"/><ellipse cx="20" cy="12" rx="9" ry="3.5" fill="#FFC342"/>',
+  betray: '<circle cx="20" cy="20" r="20" fill="#EEF0F3"/><circle cx="20" cy="16" r="5" fill="#191F28"/><path d="M11 31c1-5 5-8 9-8s8 3 9 8" stroke="#191F28" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="29" cy="27" rx="5" ry="2.5" fill="#FFC342"/><ellipse cx="29" cy="23.5" rx="5" ry="2.5" fill="#E8A317"/>',
   sneak: '<circle cx="20" cy="20" r="20" fill="#EEF0F3"/><circle cx="20" cy="20" r="8" fill="#FFC342"/><circle cx="20" cy="20" r="5" fill="none" stroke="#E8A317" stroke-width="2"/><path d="M10 30l4-4M30 30l-4-4" stroke="#6B7684" stroke-width="3" stroke-linecap="round"/>',
 }[k]);
 
@@ -77,7 +78,6 @@ export function syncJoin() {
   const ready = code.length === 4;
   join.disabled = !ready;
   join.className = 'btn ' + (ready ? 'primary' : 'ghost'); create.className = 'btn ' + (ready ? 'ghost' : 'primary');
-  if (ready) box.prepend(join); else box.prepend(create);
 }
 
 export function lobby(v, ctx) {
@@ -110,18 +110,18 @@ export function round(v, ctx) {
   if (mine) {
     const p = ctx.picked ? ctx.picked() : null;
     const said = p == null ? 'Locked in' : v.round === 'trust' ? (p === 'betray' ? 'Betray' : 'Trust') : v.round === 'greed' ? `Ask for ${p}` : `Take ${p}`;
-    return h('div', { class: 'screen' }, h('main', {}, head, h('div', { class: 'card locked', id: 'locked' }, ICON(v.round), h('span', { class: 'small' }, 'You picked'), h('p', { class: 'topic', id: 'my-lock' }, said), h('p', { class: 'small' }, 'Your pick stays hidden until everyone has chosen or the time is up.'))));
+    return h('div', { class: 'screen' }, h('main', {}, head, h('div', { class: 'card locked', id: 'locked' }, ICON(v.round === 'trust' && p === 'betray' ? 'betray' : v.round), h('span', { class: 'small' }, 'You picked'), h('p', { class: 'topic', id: 'my-lock' }, said), h('p', { class: 'small' }, 'Your pick stays hidden until everyone has chosen or the time is up.'))));
   }
   if (v.round === 'trust') {
     const pay = h('div', { class: 'card list', id: 'payoff', 'aria-label': 'Payouts' },
       h('div', { class: 'li' }, h('span', {}, 'Everyone trusts'), h('b', {}, '+100 each')),
       h('div', { class: 'li' }, h('span', {}, 'You betray, others trust'), h('b', {}, '+200 to you')),
-      h('div', { class: 'li' }, h('span', {}, 'Several betray'), h('b', {}, 'They split 200')),
+      h('div', { class: 'li' }, h('span', {}, '2+ betray, others trust'), h('b', {}, 'Betrayers split 200')),
       h('div', { class: 'li' }, h('span', {}, 'You trust, someone betrays'), h('b', {}, '0 to you')));
     return h('div', { class: 'screen' }, h('main', {}, head, pay),
       h('div', { class: 'cta' }, h('div', { class: 'two' },
         h('button', { class: 'btn dark bigbtn', id: 'btn-betray', onclick: () => ctx.choose('betray') }, 'Betray', h('small', {}, 'Take it alone')),
-        h('button', { class: 'btn primary bigbtn', id: 'btn-trust', onclick: () => ctx.choose('trust') }, 'Trust', h('small', {}, 'Share with all')))));
+        h('button', { class: 'btn dark bigbtn', id: 'btn-trust', onclick: () => ctx.choose('trust') }, 'Trust', h('small', {}, 'Share with all')))));
   }
   const greed = v.round === 'greed';
   const min = greed ? 0 : 1; const start = greed ? 25 : 50;
@@ -210,8 +210,8 @@ export function final(v, ctx) {
         h('p', { class: 'small', id: 'ledger-note', style: 'color:#C9D2DC;margin-top:12px' }, ctx.isHost ? 'Your picks were added to the fan ledger.' : 'The host adds this game to the fan ledger.')),
       h('div', { class: 'card list' }, order.map((p, i) => h('div', { class: 'li' + (p.id === ctx.you ? ' you' : '') }, h('span', {}, `${i + 1}. ${p.name}`, p.bot ? h('span', { class: 'tag bot' }, 'bot') : ''), h('span', {}, `${v.scores[p.id] || 0} coins`)))),
     ),
-    h('div', { class: 'cta' },
-      h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html' }, 'See what all fans chose'),
+    h('div', { class: 'cta flow' },
+      h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html', onclick: () => history.replaceState({ s: 'landing' }, '', '/?result=1') }, 'Compare my picks with all fans'),
       h('button', { class: 'btn ghost', id: 'btn-again', onclick: ctx.playAgain }, 'Play again'),
     ),
   );

@@ -38,7 +38,7 @@ with sync_playwright() as p:
     pg.click('#btn-next'); pg.wait_for_selector('#share-card')
     print('final', pg.inner_text('#share-line'), '| total', pg.inner_text('#my-total'))
     time.sleep(1.5)
-    pg.goto(base + creator); pg.wait_for_selector('#total-games'); time.sleep(2.5)
+    pg.goto(base + creator); pg.wait_for_selector('#total-games', state='attached'); time.sleep(2.5)
     print('creator total shown', pg.inner_text('#total-games'), '| split', pg.inner_text('#split-note'))
     print('lines', pg.inner_text('#lines').replace('\n', ' / '))
     if shots: pg.screenshot(path=f'{shots}/3-creator.png', full_page=True)
