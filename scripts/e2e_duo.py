@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 base = sys.argv[1].rstrip('/'); shots = sys.argv[2] if len(sys.argv) > 2 else None
 
 def total():
-    try: return json.load(urllib.request.urlopen(base + '/api/ledger'))['stats']['games']
+    try: return json.load(urllib.request.urlopen(base + '/api/ledger?t=' + str(time.time())))['stats'].get('testGames', 0)
     except Exception: return None
 
 def shot(pg, name):
@@ -25,12 +25,12 @@ with sync_playwright() as p:
         pg.on('console', lambda m, n=name: m.type == 'error' and errs[n].append(m.text))
 
     t0 = time.time()
-    host.goto(base + '/'); host.click('#btn-friends'); host.fill('#nick', 'HostFan'); host.click('#btn-create')
+    host.goto(base + '/?test=1'); host.click('#btn-friends'); host.fill('#nick', 'HostFan'); host.click('#btn-create')
     host.wait_for_selector('#room-code', timeout=20000)
     code = host.inner_text('#room-code').strip(); print('room code', code, 'after %.1fs' % (time.time() - t0))
     shot(host, 'duo-1-host-room')
 
-    guest.goto(base + '/'); guest.click('#btn-friends'); guest.fill('#nick', 'GuestFan')
+    guest.goto(base + '/?test=1'); guest.click('#btn-friends'); guest.fill('#nick', 'GuestFan')
     guest.fill('#join-code', code); guest.dispatch_event('#join-code', 'input')
     guest.wait_for_selector('#btn-join:not([hidden])', timeout=5000); guest.click('#btn-join')
     t1 = time.time()

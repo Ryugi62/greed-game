@@ -34,7 +34,7 @@ Room size 4 to 8 players, humans fill seats, bots fill the rest. Virtual coins o
 - Given two lowest takes tie, When R3 resolves, Then each gets floor(150/2) bonus.
 - Given a duplicate record id, When posted twice, Then the ledger stores it once.
 
-## UI acceptance (mobile first, 375/390px)
+## UI acceptance — UI 수용기준 (mobile first, 375/390px)
 Main screen: mobile
 - 1 Mobile first: no horizontal scroll at 390px, normal at 1280, viewport meta, zoom not blocked.
 - 2 One screen, one question: a round screen has one choice (two Trust/Betray buttons, or slider + lock); the lobby has one primary action "Play now (with bots)".

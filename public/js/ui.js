@@ -211,7 +211,7 @@ export function final(v, ctx) {
       h('div', { class: 'card list' }, order.map((p, i) => h('div', { class: 'li' + (p.id === ctx.you ? ' you' : '') }, h('span', {}, `${i + 1}. ${p.name}`, p.bot ? h('span', { class: 'tag bot' }, 'bot') : ''), h('span', {}, `${v.scores[p.id] || 0} coins`)))),
     ),
     h('div', { class: 'cta compact' },
-      h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html', onclick: () => history.replaceState({ s: 'landing' }, '', '/?result=1') }, 'Compare round 1 with all fans'),
+      h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html?you=1', onclick: () => history.replaceState({ s: 'landing' }, '', '/?result=1') }, 'Compare round 1 with all fans'),
       h('button', { class: 'linkbtn', id: 'btn-again', onclick: ctx.playAgain }, 'Play again'),
     ),
   );

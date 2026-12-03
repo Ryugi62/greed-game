@@ -77,6 +77,7 @@ export function validateRecord(r) {
   if (!isInt(r.players) || !playerCountOk(r.players)) return bad('players');
   if (!isInt(r.humans) || r.humans < 1 || r.humans > r.players) return bad('humans');
   if (r.bots !== r.players - r.humans) return bad('bots');
+  if (r.test !== undefined && r.test !== true) return bad('test');
   const { r1, r2, r3 } = r;
   if (!r1 || !isInt(r1.trust) || !isInt(r1.betray) || r1.trust < 0 || r1.betray < 0 || r1.trust + r1.betray !== r.humans) return bad('r1');
   if (!r2 || !Array.isArray(r2.asks) || r2.asks.length !== r.humans || !r2.asks.every((a) => isInt(a) && a >= 0 && a <= 100)) return bad('r2.asks');

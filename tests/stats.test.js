@@ -47,7 +47,7 @@ test('formatInt thousands separator', () => { assert.equal(formatInt(1240), '1,2
 test('topic lines empty ledger is honest', () => {
   const l = topicLines(aggregate([]));
   assert.equal(l.length, 1);
-  assert.match(l[0], /No games yet/);
+  assert.match(l[0], /No fan games yet/);
   assert.doesNotMatch(l[0], /\d%/);
 });
 test('topic line round 1 uses real counts', () => {
@@ -66,4 +66,11 @@ test('topic lines include greed and sneak lines when data exists', () => {
   assert.equal(l.length, 3);
   assert.match(l[1], /greed/i);
   assert.match(l[2], /round 3/i);
+});
+
+import { topicLines as _tl } from '../src/domain/headlines.js';
+test('topic lines say how many builder test games were left out when no fan games exist', () => {
+  const lines = _tl({ games: 0, testGames: 3 });
+  assert.match(lines[0], /No fan games yet/);
+  assert.match(lines[0], /3 builder test games/);
 });

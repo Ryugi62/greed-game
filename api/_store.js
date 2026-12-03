@@ -1,5 +1,5 @@
 import { put, list, get } from '@vercel/blob';
-import { makeLedger } from '../src/infrastructure/ledger.js';
+import { makeLedger, FAN_LAUNCH_TS } from '../src/infrastructure/ledger.js';
 
 const blobStore = {
   async putIfAbsent(path, body) {
@@ -27,4 +27,4 @@ const blobStore = {
     return new Response(r.stream).text();
   },
 };
-export const ledger = makeLedger(blobStore);
+export const ledger = makeLedger(blobStore, { launchTs: FAN_LAUNCH_TS });

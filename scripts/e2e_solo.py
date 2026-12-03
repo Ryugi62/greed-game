@@ -14,7 +14,7 @@ else:
     creator = '/creator'
 
 def total():
-    try: return json.load(urllib.request.urlopen(base + '/api/ledger'))['stats']['games']
+    try: return json.load(urllib.request.urlopen(base + '/api/ledger?t=' + str(time.time())))['stats'].get('testGames', 0)
     except Exception: return None
 
 before = total()
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
-    pg.goto(base + '/'); pg.wait_for_selector('#btn-play-now')
+    pg.goto(base + '/?test=1'); pg.wait_for_selector('#btn-play-now')
     if shots: pg.screenshot(path=f'{shots}/1-lobby.png')
     t0 = time.time(); pg.click('#btn-play-now'); pg.wait_for_selector('#btn-trust')
     print('first round after %.2fs' % (time.time() - t0))

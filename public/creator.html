@@ -20,9 +20,10 @@
       <div class="split" id="you-split" role="img" aria-label="Your pick versus all fans"></div>
       <a class="linkbtn left" id="back-result" href="/?result=1">Back to my result</a>
     </section>
-    <section class="card stat" aria-labelledby="topic-title">
-      <span class="small" id="topic-title">Ideas for the next short</span>
-      <div class="topics" id="lines" aria-live="polite"><span class="sk"></span><span class="sk"></span></div>
+    <section class="card stat" id="script-card" aria-labelledby="script-title">
+      <h2 class="card-h" id="script-title">Script for your next short</h2><span class="small">About 15 seconds · fan games only</span>
+      <div class="script" id="script">No fan games yet, so there is no script. Share the fan link below; the script appears after the first fan game.</div>
+      <div class="linkrow"><span class="linktext" id="fan-link"></span><button class="linkbtn" id="btn-copy-link">Copy link</button></div>
     </section>
     <section class="card stat" id="r1-card" aria-labelledby="r1-title">
       <span class="small" id="r1-title">Round 1 picks by fans</span>
@@ -35,9 +36,13 @@
       <div class="axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
       <span class="small" id="ask-note"></span>
     </section>
-    <p class="small" id="total-line"><span id="total-games">-</span> games in the ledger. Bots are never counted. <span id="updated"></span></p>
+    <section class="card stat" id="topic-card" aria-labelledby="topic-title">
+      <span class="small" id="topic-title">More topic lines</span>
+      <div class="topics" id="lines" aria-live="polite"><span class="sk"></span><span class="sk"></span></div>
+    </section>
+    <p class="small" id="total-line"><span id="total-games">-</span> fan games (<span id="total-fans">-</span> fans) in the ledger<span id="test-note"></span>. Bots are never counted. <span id="updated"></span></p>
   </main>
-  <div class="cta"><a class="btn primary" href="/">Play the game</a></div>
+  <div class="cta"><span class="small toast" id="copy-note" aria-live="polite"></span><button class="btn primary" id="btn-cta">Copy fan link</button><a class="btn primary" id="btn-play" href="/" hidden>Play again</a></div>
   <footer>Ledger stores only game numbers: no names, no accounts. Only the newest 2,000 games are counted.</footer>
 </div>
 <script type="module" src="/js/creator.js"></script>

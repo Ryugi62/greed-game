@@ -128,7 +128,10 @@ export function createHost({ code, hostName, onView, postRecord = defaultPost, r
   };
 }
 
+// ?test=1 marks builder test games so they never count as fan data.
+const isTestRun = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('test') === '1';
 async function defaultPost(rec) {
-  const r = await fetch('/api/ledger', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec), keepalive: true });
+  const body = isTestRun() ? { ...rec, test: true } : rec;
+  const r = await fetch('/api/ledger', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: true });
   return r.ok;
 }
