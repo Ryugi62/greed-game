@@ -35,6 +35,7 @@ const ICON = (k) => svgEl(40, 'icon', {
   sneak: '<circle cx="20" cy="20" r="20" fill="#EEF0F3"/><circle cx="20" cy="20" r="8" fill="#FFC342"/><circle cx="20" cy="20" r="5" fill="none" stroke="#E8A317" stroke-width="2"/><path d="M10 30l4-4M30 30l-4-4" stroke="#6B7684" stroke-width="3" stroke-linecap="round"/>',
 }[k]);
 
+export const iconFor = ICON;
 export function landing(ctx) {
   return h('div', { class: 'screen' },
     h('main', {},
@@ -56,12 +57,11 @@ export function friends(ctx, code = '') {
     h('main', {},
       h('h2', {}, 'Play with friends'),
       h('p', { class: 'sub' }, '4 to 8 players. Empty seats are filled with bots.'),
-      h('div', { class: 'field' }, h('label', { class: 'small', for: 'nick' }, 'Your nickname (optional)'), h('input', { type: 'text', id: 'nick', maxlength: '16', autocomplete: 'off', placeholder: 'You' })),
+      h('div', { class: 'field' }, h('label', { class: 'small', for: 'nick' }, 'Your nickname (optional)'), h('input', { type: 'text', id: 'nick', maxlength: '16', autocomplete: 'off', placeholder: 'e.g. Mina' })),
       h('div', { class: 'field', id: 'join-box' },
         h('label', { class: 'small', for: 'join-code' }, 'Got a 4-letter code from a friend?'),
         h('input', { type: 'text', id: 'join-code', maxlength: '4', autocomplete: 'off', autocapitalize: 'characters', placeholder: 'ABCD', value: code, oninput: syncJoin }),
         h('p', { class: 'err', id: 'join-err', role: 'alert' })),
-      h('button', { class: 'linkbtn', id: 'btn-back', onclick: ctx.home }, 'Back to start'),
     ),
     h('div', { class: 'cta', id: 'friends-cta' },
       h('button', { class: 'btn ghost', id: 'btn-join', onclick: ctx.joinRoom, disabled: true }, 'Join with this code'),
@@ -107,7 +107,11 @@ export function round(v, ctx) {
     h('h2', { id: 'round-label' }, `Round ${v.roundNo} of 3 · ${ROUND_TITLES[v.round]}`),
     h('p', { class: 'lead', id: 'status' }, mine ? 'Locked in. Waiting for the others.' : status),
   ];
-  if (mine) return h('div', { class: 'screen' }, h('main', {}, head, h('div', { class: 'card small' }, 'Your pick stays hidden until everyone has chosen or the time is up.')));
+  if (mine) {
+    const p = ctx.picked ? ctx.picked() : null;
+    const said = p == null ? 'Locked in' : v.round === 'trust' ? (p === 'betray' ? 'Betray' : 'Trust') : v.round === 'greed' ? `Ask for ${p}` : `Take ${p}`;
+    return h('div', { class: 'screen' }, h('main', {}, head, h('div', { class: 'card locked', id: 'locked' }, ICON(v.round), h('span', { class: 'small' }, 'You picked'), h('p', { class: 'topic', id: 'my-lock' }, said), h('p', { class: 'small' }, 'Your pick stays hidden until everyone has chosen or the time is up.'))));
+  }
   if (v.round === 'trust') {
     const pay = h('div', { class: 'card list', id: 'payoff', 'aria-label': 'Payouts' },
       h('div', { class: 'li' }, h('span', {}, 'Everyone trusts'), h('b', {}, '+100 each')),
@@ -123,9 +127,11 @@ export function round(v, ctx) {
   const min = greed ? 0 : 1; const start = greed ? 25 : 50;
   const big = h('div', { class: 'num', id: 'big-number' }, start);
   const cta = h('button', { class: 'btn primary', id: 'btn-lock', onclick: () => ctx.choose(Number(slider.value)) }, `Lock in ${start}`);
-  const slider = h('input', { type: 'range', id: 'slider', min, max: 100, value: start, step: 1, 'aria-label': greed ? 'Coins to ask for' : 'Coins to take',
-    oninput: () => { big.textContent = slider.value; cta.textContent = `Lock in ${slider.value}`; } });
-  return h('div', { class: 'screen' }, h('main', {}, head, h('div', { class: 'card' }, big, slider)), h('div', { class: 'cta' }, cta));
+  const fill = (x) => `${(100 * (x - min)) / (100 - min)}%`;
+  const slider = h('input', { type: 'range', id: 'slider', min, max: 100, value: start, step: 1, 'aria-label': greed ? 'Coins to ask for' : 'Coins to take', style: `--fill:${fill(start)}`,
+    oninput: () => { big.textContent = slider.value; cta.textContent = `Lock in ${slider.value}`; slider.style.setProperty('--fill', fill(Number(slider.value))); } });
+  const fair = h('div', { class: 'fair', 'aria-hidden': 'true' }, h('span', {}, String(min)), h('span', {}, greed ? `Fair share: ${pool / v.players.length}` : 'Lowest take wins'), h('span', {}, '100'));
+  return h('div', { class: 'screen' }, h('main', {}, head, h('div', { class: 'card' }, big, slider, fair)), h('div', { class: 'cta' }, cta));
 }
 
 function resultSummary(v, e) {
@@ -142,10 +148,11 @@ function resultSummary(v, e) {
   return `The lowest take was ${lowest} (${e.winners.map((id) => nameOf(v, id)).join(', ')}). Bonus paid.`;
 }
 
-function pickLabel(e, id) {
+export function pickLabel(e, id) {
   const c = e.choices[id];
-  if (e.round === 'trust') return c === 'betray' ? 'Betray' : 'Trust';
-  return String(c ?? '-');
+  if (c == null) return 'No pick';
+  if (e.round === 'trust') return c === 'betray' ? 'Picked Betray' : 'Picked Trust';
+  return e.round === 'greed' ? `Asked ${c}` : `Took ${c}`;
 }
 function myPick(e, id) {
   const c = e.choices[id];
@@ -167,8 +174,9 @@ export function result(v, ctx) {
       h('p', { class: 'lead', id: 'my-pick', style: 'text-align:center' }, myPick(e, ctx.you)),
       h('p', { class: 'rule', id: 'status', style: 'text-align:center' }, resultSummary(v, e)),
       h('div', { class: 'card list', id: 'board' },
-        h('div', { class: 'li head' }, h('span', {}, 'Player · Pick'), h('span', {}, 'This round · Total')),
-        order.map((p) => h('div', { class: 'li' + (p.id === ctx.you ? ' you' : '') }, h('span', {}, p.name, p.bot ? h('span', { class: 'tag bot' }, 'bot') : '', h('span', { class: 'pick' }, ' · ' + pickLabel(e, p.id))), h('span', {}, `+${e.payouts[p.id] || 0} · ${v.scores[p.id] || 0}`)))),
+        order.map((p) => h('div', { class: 'li row2' + (p.id === ctx.you ? ' you' : '') },
+          h('span', { class: 'who' }, h('span', {}, p.name, p.bot ? h('span', { class: 'tag bot' }, 'bot') : ''), h('span', { class: 'small pick' }, pickLabel(e, p.id))),
+          h('span', { class: 'amt' }, h('b', {}, `${v.scores[p.id] || 0} coins`), h('span', { class: 'small' }, `+${e.payouts[p.id] || 0} this round`))))),
     ),
     h('div', { class: 'cta' }, ctx.isHost ? h('button', { class: 'btn primary', id: 'btn-next', onclick: ctx.next }, label) : h('p', { class: 'small', style: 'text-align:center' }, 'The host moves on in a few seconds.')),
   );
@@ -196,11 +204,11 @@ export function final(v, ctx) {
       h('div', { class: 'share', id: 'share-card' },
         MEDAL(rank),
         h('p', { class: 'small', style: 'color:#C9D2DC' }, `You finished #${rank} of ${order.length} with`),
-        h('div', { class: 'num', id: 'my-total', 'data-to': v.scores[ctx.you] || 0 }, v.scores[ctx.you] || 0),
+        h('div', { class: 'num', id: 'my-total', 'data-to': v.scores[ctx.you] || 0 }, v.scores[ctx.you] || 0), h('p', { class: 'unit' }, 'coins'),
         h('p', { id: 'share-line', style: 'margin-top:12px;font-weight:700' }, line),
         h('button', { class: 'btn sharebtn', id: 'btn-share', onclick: () => ctx.copy(line + ' ' + location.origin, 'btn-share-label', 'Copy this line to share') }, SHARE_ICON(), h('span', { id: 'btn-share-label' }, 'Copy this line to share')),
         h('p', { class: 'small', id: 'ledger-note', style: 'color:#C9D2DC;margin-top:12px' }, ctx.isHost ? 'Your picks were added to the fan ledger.' : 'The host adds this game to the fan ledger.')),
-      h('div', { class: 'card list' }, order.map((p, i) => h('div', { class: 'li' + (p.id === ctx.you ? ' you' : '') }, h('span', {}, `${i + 1}. ${p.name}`, p.bot ? h('span', { class: 'tag bot' }, 'bot') : ''), h('span', {}, v.scores[p.id] || 0)))),
+      h('div', { class: 'card list' }, order.map((p, i) => h('div', { class: 'li' + (p.id === ctx.you ? ' you' : '') }, h('span', {}, `${i + 1}. ${p.name}`, p.bot ? h('span', { class: 'tag bot' }, 'bot') : ''), h('span', {}, `${v.scores[p.id] || 0} coins`)))),
     ),
     h('div', { class: 'cta' },
       h('a', { class: 'btn primary', id: 'btn-creator', href: '/creator.html' }, 'See what all fans chose'),

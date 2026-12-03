@@ -4,6 +4,7 @@ import * as ui from './ui.js';
 
 const app = document.getElementById('app');
 let ctx = { you: 'host', isHost: true };
+let picked = null;
 let host = null, guest = null, last = null, key = '', skew = 0, mode = 'landing';
 const SAVED = 'gg-final';
 function setMode(m) { mode = m; document.body.classList.toggle('ingame', m === 'game'); }
@@ -31,13 +32,15 @@ const nick = () => (document.getElementById('nick')?.value || '').trim().slice(0
 function copy(text, id, label) {
   const b = document.getElementById(id);
   const done = () => { if (b) { b.textContent = 'Copied'; setTimeout(() => (b.textContent = label), 1500); } };
-  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, () => { prompt('Copy this:', text); });
+    const fallback = () => { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); if (ok) done(); else if (b) b.textContent = 'Copy blocked. Long-press the text to copy.'; };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, fallback);
 }
 function show(node) { app.replaceChildren(node); window.scrollTo(0, 0); countUp(); }
 
 function render(v) {
   last = v; skew = Date.now() - v.now;
   const mine = v.submitted.includes(ctx.you);
+  if (v.phase === 'round' && !mine) picked = null;
   const k = [v.phase, v.round, v.history.length, mine, v.phase === 'lobby' ? v.players.length : ''].join('|');
   if (k !== key) {
     key = k;
@@ -58,7 +61,8 @@ const actions = {
   openFriends(code = '') { setMode('friends'); history.pushState({ s: 'friends' }, ''); show(ui.friends(actions, typeof code === 'string' ? code : '')); ui.syncJoin(); },
   leave: () => askLeave(),
   playAgain() { sessionStorage.removeItem(SAVED); if (guest) { location.assign('/'); return; } host?.stop(); host = null; guest = null; key = ''; setMode('landing'); actions.playSolo(); },
-  choose: (value) => (guest ? guest.choose(value) : host.act('host', value)),
+  choose: (value) => { picked = value; return guest ? guest.choose(value) : host.act('host', value); },
+  picked: () => picked,
   next: () => host.next(),
   start: () => host.start(),
   playSolo() {
@@ -82,7 +86,7 @@ const actions = {
     try {
       guest = await joinRoom(code, nick() || 'Player', (v) => { ctx.you = v.you; render(v); }, (why) => {
         if (why === 'full') { setMode('friends'); show(ui.friends(actions, code)); document.getElementById('join-err').textContent = 'That room already started or is full. Ask for a new code.'; }
-        else if (last && last.phase !== 'final') { alert('The host left the game.'); location.assign('/'); }
+        else if (last && last.phase !== 'final') { location.assign('/?left=1'); }
       });
     } catch { err.textContent = 'Room not found. Check the code and try again.'; }
   },
@@ -93,11 +97,12 @@ const room = new URLSearchParams(location.search).get('room');
 let saved = null; try { saved = JSON.parse(sessionStorage.getItem(SAVED) || 'null'); } catch { saved = null; }
 // The last result card comes back only when asked for (Creator's "Back to my result" = /?result=1); every other "/" is a fresh Start.
 const qs = new URLSearchParams(location.search), wantResult = qs.has('result');
-if (wantResult || qs.has('play')) history.replaceState({ s: 'landing' }, '', '/');
+if (wantResult || qs.has('play') || qs.has('left')) history.replaceState({ s: 'landing' }, '', '/');
 if (room) { actions.home(); actions.openFriends(room.toUpperCase().slice(0, 4)); }
 else if (qs.has('play')) { sessionStorage.removeItem(SAVED); actions.home(); actions.playSolo(); }
 else if (wantResult && saved && saved.v) { ctx = { ...actions, you: saved.you, isHost: saved.isHost }; last = saved.v; setMode('final'); show(ui.final(saved.v, ctx)); }
 else actions.home();
+if (qs.has('left')) document.querySelector('main')?.prepend(ui.h('p', { class: 'notice', id: 'left-notice', role: 'status' }, 'The host left, so that game ended. Start a new one below.'));
 window.addEventListener('popstate', () => {
   if (mode === 'game') { history.pushState({ s: 'game' }, ''); askLeave(); }
   else if (mode === 'friends') actions.home();
