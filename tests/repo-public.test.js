@@ -51,3 +51,19 @@ test('public repo carries an open-source license (LICENSE file + package.json fi
   assert.equal(pkg.license, 'MIT');
   assert.match(readFileSync('README.md', 'utf8'), /## License[\s\S]*MIT/);
 });
+
+test('README head cites all three source formats with per-format counts', () => {
+  const head = readFileSync('README.md', 'utf8').split('\n').slice(0, 12).join('\n');
+  assert.match(head, /trust/i);
+  assert.match(head, /greed/i);
+  assert.match(head, /take less than the person next to you/i);
+  assert.match(head, /3 trust \+ 4 greed \+ 1 sneak/i);
+});
+
+test('README "Why now" carries a dated platform change with its official URL', () => {
+  const md = readFileSync('README.md', 'utf8');
+  const head = md.split('\n').slice(0, 14).join('\n');
+  assert.match(head, /February 1, 2027/);
+  assert.match(head, /10 million qualified Shorts views over the last 90 days/);
+  assert.ok(head.includes('https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/'), 'official YouTube URL missing in README head');
+});

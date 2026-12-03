@@ -4,7 +4,9 @@
 Creator view (what fans chose): https://greed-game-iota.vercel.app/creator · Pricing: https://greed-game-iota.vercel.app/pricing
 
 Hack the Audience 2026 (Extriver) entry for creator partner **GodDot**, who wrote "I leave it up to you."
-So we did not guess. We counted his channel: **31 of his latest 48 shorts are prize-format** ("trust each other and I pay", "don't be greedy and you keep it"), and those shorts have a **median of 1.7M views vs 755K for the rest (2.25x)**. Measured 2026-11-25, one snapshot.
+So we did not guess. We counted his channel: **31 of his latest 48 shorts are prize-format**, and those shorts have a **median of 1.7M views vs 755K for the rest (2.25x)**. The 8 trust/greed shorts behind our rounds (3 trust + 4 greed + 1 sneak: "If you trust someone you don't know", "If you're not greedy", "If you take less than the person next to you, we'll give you money!") have a median of 1.9M. Measured 2026-11-25, one snapshot.
+
+**Why now:** YouTube announced on Aug 10, 2026 that, beginning February 1, 2027, only channels with "10 million qualified Shorts views over the last 90 days" share Shorts ad revenue; smaller channels get milestone incentives for Shopping, brand deals and trends instead ([YouTube Official Blog](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/)). Shorts creators need income that does not depend on ad share - a game their fans play, with a brand-sponsored round, is one.
 
 Greed Game turns those three formats into a 3-round browser party game (4-8 seats, bots fill empty seats).
 The product is not the game. It is the **fan-choice ledger**: every finished game adds what real fans chose, and `/creator` turns it into the next short's opening line, e.g. "Out of 1,240 fans, 62% betrayed in round 1."
@@ -33,7 +35,7 @@ The product is not the game. It is the **fan-choice ledger**: every finished gam
 | Creator | No fee; revenue share with the creator partner | - | - |
 
 Both plans are marked "Coming soon" on `/pricing`. There is no payment code in this repo.
-Why now: the 2026 creator-economy report says 62% of creators have under 3 years of experience and most earn under $10K (Tubefilter, 2026-03-03) - income outside ads is the open problem. A game made from the creator's own format gives fans a reason to pay that a sponsorship read does not.
+Market context: the 2026 creator-economy report says 62% of creators have under 3 years of experience and most earn under $10K (Tubefilter, 2026-03-03) - income outside ads is the open problem. A game made from the creator's own format gives fans a reason to pay that a sponsorship read does not.
 
 ## Evidence (measured)
 | Claim | Number | How to check |

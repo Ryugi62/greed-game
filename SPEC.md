@@ -13,7 +13,7 @@ Room, Player (human | bot), Bot persona (`trusting`, `betraying`, `random`), Rou
 - S2 a solo player reaches round 1 in <= 2 taps / 10 s from the landing page (button "Play now (with bots)").
 - S3 a bot-filled game completes 3 rounds with no other human; on finish exactly 1 record is appended to the ledger, `/creator` total games +1.
 - S4 two real browsers play a 2-human room in realtime (host-authoritative over WebRTC, PeerJS public broker).
-- S5 production URL answers HTTP 200 on `/`, `/creator`, `/pricing`, `/api/health`.
+- S5 production URL answers HTTP 200 on `/`, `/creator`, `/pricing`, `/api/health`, `/api/ledger`.
 - S6 no payment code; pricing page marks both plans "Coming soon".
 
 ## Rules (domain)
